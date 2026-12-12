@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -16,12 +17,17 @@ class MainActivity : AppCompatActivity() {
         val tvResult = findViewById<TextView>(R.id.tvResult)
         val btnOk = findViewById<Button>(R.id.btnOk)
 
-        // Обработчик клика на кнопку
         btnOk.setOnClickListener {
             val inputText = etDayNumber.text.toString()
+
+            // Проверка: поле не должно быть пустым
+            if (inputText.isEmpty()) {
+                Toast.makeText(this, "Введите номер дня!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val dayNumber = inputText.toInt()
 
-            // Оператор when - определяет название дня
             val dayName = when (dayNumber) {
                 1 -> "Понедельник"
                 2 -> "Вторник"
@@ -30,7 +36,7 @@ class MainActivity : AppCompatActivity() {
                 5 -> "Пятница"
                 6 -> "Суббота"
                 7 -> "Воскресенье"
-                else -> "Неверный номер!"
+                else -> "Неверный номер! Введите число от 1 до 7."
             }
 
             tvResult.text = dayName
